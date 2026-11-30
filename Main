@@ -1,0 +1,43 @@
+#include <bits/stdc++.h>
+
+using namespace std;
+
+void hoar(vector<long long>& a, int left,int right){
+    if (left >right){
+        return;
+    }
+    int i = left;
+    int j = right;
+    long long p = a[(left + right) / 2];
+    while (i < j){
+        while (a[i] < p){
+            i ++;
+        }
+        while (a[j] > p){
+            j --;
+        }
+        if (i <= j){
+            long long  t = a[i];
+            a[i] = a[j];
+            a[j] = t;
+            i ++;
+            j --;
+        }
+    }
+    if (left < j){
+        hoar(a,left,j);
+    }
+    if (i < right){
+        hoar(a,i,right);
+    }
+}
+int main(){
+    long long n;
+    cin >> n;
+    vector <long long> a(n);
+    for (int i = 0; i < n; i ++){
+        cin >> a[i];
+    }
+    hoar(a,0,n - 1);
+    return 0;
+}
